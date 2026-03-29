@@ -1,0 +1,40 @@
+# STGアップロード ツール 設定ファイル
+# このファイルを config.yaml にコピーして各自の環境に合わせて編集してください
+
+ssh:
+  # Amazon Linux 2 AMI への踏み台接続コマンド（不要な場合は空文字列にする）
+  # 例: "ssh -i ~/.ssh/id_rsa ec2-user@bastion.example.com"
+  jump_command: "ssh -i ~/.ssh/id_rsa ec2-user@<YOUR_AMI_IP>"
+
+  # 踏み台サーバーホスト名
+  bastion_host: "kpiee-infra-dev"
+
+  # Google Authenticator のTOTPシークレットキー
+  # 設定すると自動でワンタイムパスを表示します（省略可）
+  # 例: "JBSWY3DPEHPK3PXP"
+  totp_secret: ""
+
+aws:
+  env: "stg"
+  cluster_name: "kpiee-stg"
+  service_name: "kpiee-stg-ecs-exec"
+  container_name: "kpiee-stg-rails"
+
+# 〔ベンチマークマスタ〕『command-開発環境用』の4つのコマンド
+# コマンドプロンプトで実行する #1〜#4 の取り込みコマンドを記載してください
+import_commands:
+  - name: "#1 企業・セグメント"
+    command: "YOUR_COMMAND_1_HERE"
+    timeout: 60
+
+  - name: "#2 ..."
+    command: "YOUR_COMMAND_2_HERE"
+    timeout: 60
+
+  - name: "#3 ツールチップ"
+    command: "YOUR_COMMAND_3_HERE"
+    timeout: 300  # ツールチップは時間がかかるため長めに設定
+
+  - name: "#4 構造/数値"
+    command: "YOUR_COMMAND_4_HERE"
+    timeout: 300  # 構造/数値は時間がかかるため長めに設定
